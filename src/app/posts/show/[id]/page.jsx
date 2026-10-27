@@ -2,6 +2,11 @@ import PostCard from "@/components/PostCard";
 import { getCollection } from "@/lib/db";
 import { ObjectId } from "mongodb";
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 export default async function Show({params}) {
 
     const {id} = await params;
