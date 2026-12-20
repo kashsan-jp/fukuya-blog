@@ -1,6 +1,7 @@
 import PostCard from "@/components/PostCard";
 import { getCollection } from "@/lib/db";
 import Image from "next/image";
+// import { connection } from 'next/server'; // 1. インポートを追加
 import Link from "next/link";
 
 // @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
@@ -9,6 +10,8 @@ import Link from "next/link";
 export const instant = false;
 
 export default async function Home() {
+
+    // await connection(); 
 
   const postsCollection = await getCollection('posts')
   const posts = await postsCollection?.find().sort({ $natural: -1}).toArray()
@@ -98,7 +101,7 @@ export default async function Home() {
 
           秋の新作発売中！<br></br><br></br>
           🍊柚子の月<br></br>
-          🌕月見だんご
+          🍂秋景色
 
           
           <br></br>
