@@ -9,9 +9,12 @@ import Link from "next/link";
 // See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
 export const instant = false;
 
+import { cacheLife } from 'next/cache';
+
 export default async function Home() {
 
-    // await connection(); 
+    'use cache';
+    cacheLife('hours');
 
   const postsCollection = await getCollection('posts')
   const posts = await postsCollection?.find().sort({ $natural: -1}).toArray()
