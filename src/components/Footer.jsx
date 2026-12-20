@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer>
       <p>
-        Copyright © {new Date().getFullYear()} - All right reserved by
+        Copyright © 2026 - All right reserved by
         K-Ash.com
       </p>
       <a
